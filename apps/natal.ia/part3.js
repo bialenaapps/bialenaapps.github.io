@@ -173,7 +173,7 @@
     ["✨ Luzes", "Luzes bokeh pulsando no ritmo da noite."],
     ["🌟 Noite Feliz", "Estrela de Belém com brilho sereno."],
     ["🖼️ Porta-retrato", "Fotos da família passando sozinhas, com som de lareira."]];
-  const VIDEOS = { 0: "media/lareira_natal.mp4", 1: "media/neve_natal.mp4" };
+  const VIDEOS = { 0: "media/lareira_natal.mp4", 1: "media/neve_natal.mp4", 2: "media/luzes_natal.mp4", 3: "media/noite_feliz.mp4" };
 
   const ambient = {
     scene: 0, sound: false, timer: 0, remaining: 0, keepOn: store.get("amb_keep", true),
