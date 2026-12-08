@@ -1014,33 +1014,21 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideLayers
 <script src="games.js"></script>
 <script src="presentes.js"></script>
 <script src="part3.js"></script>
-<!-- Convite Android: leva para o app na Google Play -->
-<a id="androidBar" href="https://play.google.com/store/apps/details?id=com.bialenaapps.natalia" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:99998;align-items:center;gap:10px;background:#0E5C3E;color:#fff;text-decoration:none;border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px;max-width:460px;margin:0 auto">
-  <img src="icon-192.jpg" alt="" width="36" height="36" style="border-radius:9px;flex:none">
-  <span style="flex:1;line-height:1.25"><b>Natal.ia para Android</b><br><span style="opacity:.85">Grátis na Google Play</span></span>
-  <span style="flex:none;background:#FFE4A8;color:#0E5C3E;font-weight:700;border-radius:10px;padding:9px 12px">Baixar</span>
-</a>
-<div id="androidInvite" role="dialog" aria-modal="true" aria-labelledby="aiTitle" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(6,36,21,.72);align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))">
-  <div style="width:100%;max-width:420px;background:#fff;color:#1A1C1E;border-radius:24px;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center">
-    <img src="icon-192.jpg" alt="" width="72" height="72" style="border-radius:18px;display:block;margin:0 auto 12px">
-    <h2 id="aiTitle" style="margin:0 0 6px;font-size:20px">O Natal.ia tem app para Android!</h2>
-    <p style="margin:0 0 16px;color:#5C6066;font-size:15px;line-height:1.4">Baixe grátis na Google Play: funciona melhor no celular e tem todos os jogos.</p>
-    <a id="aiGo" href="https://play.google.com/store/apps/details?id=com.bialenaapps.natalia" style="display:block;background:#147A53;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:14px;min-height:48px">Baixar na Google Play</a>
-    <button id="aiStay" type="button" style="margin-top:8px;width:100%;min-height:44px;font-size:15px;color:#147A53;font-weight:600;background:none;border:0">Continuar no site</button>
+<!-- Android: o Natal.ia é só pelo app da Google Play -->
+<div id="androidInvite" role="dialog" aria-modal="true" aria-labelledby="aiTitle" style="display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 40%,#145233,#062415 85%);align-items:center;justify-content:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))">
+  <div style="width:100%;max-width:420px;background:#fff;color:#1A1C1E;border-radius:24px;padding:26px 20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center">
+    <img src="icon-192.jpg" alt="" width="88" height="88" style="border-radius:22px;display:block;margin:0 auto 14px">
+    <h2 id="aiTitle" style="margin:0 0 8px;font-size:22px">No Android, o Natal.ia é pelo app!</h2>
+    <p style="margin:0 0 18px;color:#5C6066;font-size:15px;line-height:1.45">Baixe grátis na Google Play para usar o amigo secreto, os jogos, a assistente com IA e o clima de Natal.</p>
+    <a id="aiGo" href="https://play.google.com/store/apps/details?id=com.bialenaapps.natalia" style="display:block;background:#147A53;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px;border-radius:14px;min-height:50px">Baixar na Google Play</a>
   </div>
 </div>
 <script>
 (function(){
   if(!/Android/i.test(navigator.userAgent)) return;
-  var el=document.getElementById("androidInvite"), bar=document.getElementById("androidBar");
-  if(bar) bar.style.display="flex";
-  var k="natalia_android_invite"; try{ if(sessionStorage.getItem(k)) return; }catch(e){}
-  if(!el) return;
+  var el=document.getElementById("androidInvite"); if(!el) return;
   el.style.display="flex";
-  function close(){ el.style.display="none"; try{ sessionStorage.setItem(k,"1"); }catch(e){} }
-  document.getElementById("aiStay").onclick=close;
-  document.getElementById("aiGo").addEventListener("click",function(){ try{ sessionStorage.setItem(k,"1"); }catch(e){} });
-  el.addEventListener("click",function(e){ if(e.target===el) close(); });
+  document.documentElement.style.overflow="hidden";
 })();
 </script>
 </body>
