@@ -1031,5 +1031,31 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideLayers
   document.documentElement.style.overflow="hidden";
 })();
 </script>
+<!-- iPhone: convite para adicionar a Natal.ia à Tela de Início -->
+<div id="iosInstall" role="dialog" aria-labelledby="iiTitle" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99997;max-width:440px;margin:0 auto;background:#fff;color:#1A1C1E;border-radius:22px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35)">
+  <div style="display:flex;gap:12px;align-items:center">
+    <img src="icon-192.jpg" alt="" width="52" height="52" style="border-radius:13px;flex:none">
+    <div style="flex:1"><b id="iiTitle" style="font-size:17px">Instale a Natal.ia no seu iPhone</b><br><span style="color:#5C6066;font-size:14px">Fica com ícone na tela, igual a um app.</span></div>
+  </div>
+  <ol id="iiSteps" style="margin:12px 0 4px;padding-left:22px;font-size:15px;line-height:1.5;color:#1A1C1E">
+    <li>Toque em <b>Compartilhar</b> <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 20" style="vertical-align:-3px"><path d="M8 1v12M4 5l4-4 4 4M2 9v9h12V9" fill="none" stroke="#147A53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> na barra do Safari</li>
+    <li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b></li>
+  </ol>
+  <p id="iiInApp" style="display:none;margin:12px 0 4px;font-size:15px;line-height:1.5">Para instalar, abra este link no <b>Safari</b>: toque nos <b>⋯</b> e escolha <b>Abrir no navegador</b>.</p>
+  <button id="iiOk" type="button" style="display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:14px;background:#147A53;color:#fff;font-weight:700;font-size:16px">Entendi</button>
+</div>
+<script>
+(function(){
+  var ua=navigator.userAgent;
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  if(!ios) return;
+  if(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)) return;
+  var k="natalia_ios_install"; try{ var last=+localStorage.getItem(k)||0; if(Date.now()-last<3*24*3600*1000) return; }catch(e){}
+  var el=document.getElementById("iosInstall"); if(!el) return;
+  if(/Instagram|FBAN|FBAV|Line\/|WhatsApp|CriOS|FxiOS/.test(ua)){ document.getElementById("iiSteps").style.display="none"; document.getElementById("iiInApp").style.display="block"; }
+  setTimeout(function(){ el.style.display="block"; }, 4000);
+  document.getElementById("iiOk").onclick=function(){ el.style.display="none"; try{ localStorage.setItem(k,String(Date.now())); }catch(e){} };
+})();
+</script>
 </body>
 </html>
